@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Chapeaux du magicien</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+      text-align: center;
+    }
+    .container {
+      display: flex;
+      gap: 30px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .hat {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      width: 320px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    textarea {
+      width: 100%;
+      height: 180px;
+    }
+    button {
+      margin-top: 10px;
+      padding: 8px 12px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 15px;
+      padding: 10px;
+      background: #eef;
+      border-radius: 5px;
+      min-height: 40px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🎩 Les chapeaux du magicien 🎩</h1>
+
+<div class="container">
+  <div class="hat">
+    <h2>Chapeau 1</h2>
+    <textarea id="input1"></textarea>
+    <button onclick="tirer('input1', 'res1')">Tirer</button>
+    <div id="res1" class="result"></div>
+  </div>
+
+  <div class="hat">
+    <h2>Chapeau 2</h2>
+    <textarea id="input2"></textarea>
+    <button onclick="tirer('input2', 'res2')">Tirer</button>
+    <div id="res2" class="result"></div>
+  </div>
+</div>
+
+<script>
+  const chapeau1 = [
+    "1 Mairie ou services municipaux (jeunesse, éducation, culture, environnement)",
+    "2 Conseil départemental",
+    "3 Région",
+    "4 Office National des forêts",
+    "5 médiathèque municipale",
+    "6 office du tourisme",
+    "7 Parc naturel régional",
+    "8 Musée Local",
+    "9 Inspection académique",
+    "10 croix rouge française",
+    "11 association d'éducation à l'environnement",
+    "12 association mémorielle",
+    "13 association de quartier",
+    "14 compagnie de théatre",
+    "15 cinéma associatif",
+    "16 conservatoire",
+    "17 médias locaux",
+    "18 enreprise locale",
+    "19 Muséum d'histoire naturelle ou laboratoire",
+    "20 structure d'orientation ou insertion"
+  ];
+
+  const chapeau2 = [
+    "A budget limité",
+    "B emploi du temps élève chargé",
+    "C disponibilité restreinte du partenaire",
+    "D classe à examen",
+    "E difficulté de transport",
+    "F classe très hétérogène",
+    "G cadre réglementaire strict",
+    "H mobilisation inégale de l'équipe",
+    "I manque de temps personnel",
+    "J turn over des intervenants",
+    "K contraintes matérielles",
+    "L familles peu coopératives",
+    "M forte attente de l'institution",
+    "N contrainte lié au climat",
+    "O fatigue ou démotivation des élèves",
+    "P contraintes sanitaires éventuelles",
+    "Q faible accès au numérique",
+    "R peu de temps hors cours disponible",
+    "S problèmes de communication",
+    "T contexte de tension (grèves, démissions...)"
+  ];
+
+  document.getElementById("input1").value = chapeau1.join("\n");
+  document.getElementById("input2").value = chapeau2.join("\n");
+
+  function tirer(inputId, resultId) {
+    const propositions = document.getElementById(inputId)
+      .value.split("\n")
+      .map(l => l.trim())
+      .filter(l => l !== "");
+    const index = Math.floor(Math.random() * propositions.length);
+    document.getElementById(resultId).textContent = propositions[index];
+  }
+</script>
+
+</body>
+</html>
